@@ -199,14 +199,15 @@ CTDataFrame >> loadData: aCollection [
 	( self dataset at: 1 ) associationsDo: [ :pair |
 		( pair value isNumber ) ifTrue: 
 			[ 
+
 				self metaData at: pair key asSymbol put: 'Number' 
 			].
 		( pair value isString ) ifTrue: 
 			[ 
 				self metaData at: pair key asSymbol put: 'String'.
-				
+
 				"test for a Date - I'm sure this could be done in a better way - but for now ..."
-				[ ( ( pair value asDate ) isMemberOf: Date ) 
+				[ ( ( Date readFrom: ( pair value ) pattern: 'yyyy-mm-dd' ) isMemberOf: Date )
 					ifTrue: [ self metaData at: pair key asSymbol put: 'Date'. ] 
 				] on: Error do: [ '' ].
 			].
@@ -583,17 +584,32 @@ CTDataFrame >> summarize [
 				"at: 'obs' put: myData asSet size."
 		]
 		ifFalse: [  
-			myResults at: 'max' put: 'NA'; 
+			( ( self metaData at: (groupKey asSymbol ) ) = 'Date' ) ifTrue: [
+				myResults at: 'max' put: 'NA'; 
 				at: 'min' put: 'NA'; 
 				at: 'mean' put: 'NA'; 
 				at: 'median' put: 'NA'; 
 				at: 'variance' put: 'NA'; 
 				at: 'sd' put: 'NA';
-				at: 'type' put: 'String';
+				at: 'type' put: 'Date';
 				at: 'q1' put: 'NA';
 				at: 'q2' put: 'NA';
 				at: 'q3' put: 'NA'.
 				"at: 'obs' put: myData asSet size."
+			]
+			ifFalse: [ 
+				myResults at: 'max' put: 'NA'; 
+					at: 'min' put: 'NA'; 
+					at: 'mean' put: 'NA'; 
+					at: 'median' put: 'NA'; 
+					at: 'variance' put: 'NA'; 
+					at: 'sd' put: 'NA';
+					at: 'type' put: 'String';
+					at: 'q1' put: 'NA';
+					at: 'q2' put: 'NA';
+					at: 'q3' put: 'NA'.
+					"at: 'obs' put: myData asSet size."
+				]
 		].
 		mySummary at: groupKey put: myResults.
 	].

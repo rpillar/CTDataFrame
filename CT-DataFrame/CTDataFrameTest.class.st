@@ -289,8 +289,7 @@ CTDataFrameTest >> testSelectUniqueValuesFor [
 	| df |
 	df := CTDataFrame new.
 	df loadData: baseCollection.
-	df selectUniqueValuesFor:  'gender'.
-	self assert:  ( df resultset ) equals: ( OrderedCollection with: 'Female' with: 'Male' ).
+	self assert:  ( df selectUniqueValuesFor: 'gender' ) equals: ( OrderedCollection with: 'Female' with: 'Male' ).
 ]
 
 { #category : 'tests' }

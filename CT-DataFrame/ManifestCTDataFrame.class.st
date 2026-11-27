@@ -82,6 +82,13 @@ ManifestCTDataFrame class >> ruleRBUtilityMethodsRuleV1FalsePositive [
 ]
 
 { #category : 'code-critics' }
+ManifestCTDataFrame class >> ruleReCollectionAtCollectionSizeRuleV1FalsePositive [
+
+	<ignoreForCoverage>
+	^ #(#(#(#RGMethodDefinition #(#CTDataFrame #loadData: #false)) #'2026-10-03T20:40:53.688901+01:00') )
+]
+
+{ #category : 'code-critics' }
 ManifestCTDataFrame class >> ruleReTestClassNotInPackageWithTestEndingNameRuleV1FalsePositive [
 
 	<ignoreForCoverage>
